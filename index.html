@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OT Playground</title>
+  <link rel="stylesheet" href="src/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <div class="app-container">
+    <header>
+      <h1>Operational Transformation Playground</h1>
+      <p>Simulate concurrent edits strategies between two clients.</p>
+    </header>
+
+    <main class="editors-container">
+      <!-- Client A -->
+      <div class="client-wrapper">
+        <div class="client-header">
+          <div class="avatar avatar-a">A</div>
+          <h2>Alice</h2>
+          <span class="status valid">Synced</span>
+        </div>
+        <textarea id="editor-alice" spellcheck="false" placeholder="Start typing..."></textarea>
+        <div class="controls">
+          <label>
+            <input type="checkbox" id="pause-alice"> Pause Outgoing
+          </label>
+        </div>
+      </div>
+
+      <!-- Network Simulation Visualizer in the middle -->
+      <div class="network-visualizer">
+        <div class="connection-line"></div>
+        <div id="ops-stream" class="ops-stream">
+          <!-- Animated operation packets will appear here -->
+        </div>
+      </div>
+
+      <!-- Client B -->
+      <div class="client-wrapper">
+        <div class="client-header">
+          <div class="avatar avatar-b">B</div>
+          <h2>Bob</h2>
+          <span class="status valid">Synced</span>
+        </div>
+        <textarea id="editor-bob" spellcheck="false" placeholder="Start typing..."></textarea>
+        <div class="controls">
+          <label>
+            <input type="checkbox" id="pause-bob"> Pause Outgoing
+          </label>
+        </div>
+      </div>
+    </main>
+
+    <section class="log-section">
+      <h3>Operation Log</h3>
+      <div id="log-container" class="log-container">
+        <!-- Logs of transformations -->
+      </div>
+      <button id="clear-logs">Clear Logs</button>
+    </section>
+  </div>
+
+  <script src="src/ot.js"></script>
+  <script src="src/app.js"></script>
+</body>
+
+</html>
